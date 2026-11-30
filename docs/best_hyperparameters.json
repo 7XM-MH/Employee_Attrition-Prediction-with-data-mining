@@ -1,0 +1,104 @@
+{
+  "analyse_etendue": {
+    "AdaBoost": {
+      "learning_rate": 0.1,
+      "n_estimators": 100
+    },
+    "Arbre de décision": {
+      "ccp_alpha": 0.0005,
+      "criterion": "gini",
+      "max_depth": 10,
+      "min_samples_leaf": 100
+    },
+    "Bagging": {
+      "max_features": 0.5,
+      "max_samples": 1.0,
+      "n_estimators": 100
+    },
+    "Extra Trees": {
+      "max_depth": 5,
+      "max_features": 0.5,
+      "min_samples_leaf": 5,
+      "n_estimators": 300
+    },
+    "Gradient Boosting": {
+      "learning_rate": 0.1,
+      "max_depth": 1,
+      "max_iter": 200,
+      "min_samples_leaf": 100
+    },
+    "K-NN": {
+      "metric": "manhattan",
+      "n_neighbors": 800,
+      "weights": "uniform"
+    },
+    "K-NN (cosinus)": {
+      "n_neighbors": 101
+    },
+    "Naive Bayes (Bernoulli)": {
+      "alpha": 5.0,
+      "prep__num__kbins__n_bins": 3
+    },
+    "Naive Bayes (Gaussian)": {
+      "var_smoothing": 0.1
+    },
+    "Random Forest": {
+      "criterion": "entropy",
+      "max_depth": 2,
+      "max_features": "sqrt",
+      "min_samples_leaf": 40,
+      "n_estimators": 200
+    },
+    "Régression logistique": {
+      "C": 0.01
+    },
+    "SVM": {
+      "C": 10,
+      "gamma": 0.0005,
+      "kernel": "rbf"
+    },
+    "Sélection de variables": {
+      "select__k": 5
+    },
+    "XGBoost": {
+      "learning_rate": 0.03,
+      "max_depth": 2,
+      "n_estimators": 100,
+      "subsample": 0.8
+    }
+  },
+  "description": "Meilleurs hyperparamètres obtenus par validation croisée",
+  "pipeline_du_guide": {
+    "DecisionTree": {
+      "criterion": "entropy",
+      "max_depth": null,
+      "min_samples_leaf": 4,
+      "min_samples_split": 10
+    },
+    "KNN": {
+      "metric": "euclidean",
+      "n_neighbors": 3,
+      "weights": "uniform"
+    },
+    "NaiveBayes": {
+      "var_smoothing": 1e-09
+    },
+    "RandomForest": {
+      "max_depth": 15,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "n_estimators": 50
+    },
+    "SVM": {
+      "C": 10,
+      "gamma": "scale",
+      "kernel": "rbf"
+    },
+    "ZeroR": {}
+  },
+  "seed": 42,
+  "sources": [
+    "scripts/train_pipeline.py",
+    "scripts/train_models.py"
+  ]
+}

@@ -1,0 +1,2 @@
+variable,psi,psi_threshold,ks_statistic,ks_pvalue,alpha,psi_alert,ks_alert,alert,n_reference,n_current,reference_mean,current_mean
+probability_yes,0.0010532755025713493,0.2,0.007125,0.9999971632451665,0.05,False,False,False,8000,2000,0.09101488095238094,0.09170714285714286

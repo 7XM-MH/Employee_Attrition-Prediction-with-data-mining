@@ -149,3 +149,53 @@ de clustering avancé, elles, sont exécutables depuis la racine :
 python scripts/run_unsupervised_advanced.py
 python -m pytest tests -q
 ```
+
+---
+
+## 8. Distance de Minkowski (lot « Technical ML Core »)
+
+La distance de Minkowski est désormais proposée **à côté** des options
+historiques, sans les remplacer :
+
+- `src/models.py` : la grille du K-NN supervisé accepte `"euclidean"`,
+  `"manhattan"` **et `"minkowski"`** ; la variante `"cosine"` reste disponible
+  dans `K-NN (cosinus)`.
+- `scripts/train_pipeline.py` : la grille du guide (`KNN`) accepte les mêmes
+  trois métriques. Le seuil de décision reste inchangé à `0,5` et les six clés
+  historiques (`ZeroR`, `KNN`, `DecisionTree`, `RandomForest`, `NaiveBayes`,
+  `SVM`) sont conservées.
+- `scripts/compare_minkowski.py` : évalue explicitement quatre configurations
+  côte à côte, avec une graine fixe (42) et le même jeu de test.
+
+Rappel de la forme générale, pour `p >= 1` :
+
+```
+d(x, y) = ( Σ |x_i − y_i|^p )^(1/p)
+```
+
+`p = 1` redonne Manhattan, `p = 2` Euclidienne. La comparaison dédiée fixe
+`p = 3` pour Minkowski afin d'illustrer un choix réellement distinct, tandis
+que la grille de recherche utilise la valeur par défaut de scikit-learn
+(`p = 2`) : le CSV et la grille ne doivent donc pas être confondus.
+
+Résultats réellement observés (`results/minkowski_comparison.csv`, K-NN
+`n_neighbors = 31`, pondération `distance`, seuil `0,5`, graine 42) :
+
+| Distance | `p` | AP (test) | ROC-AUC (test) | F1 au seuil 0,5 |
+|---|---:|---:|---:|---:|
+| Euclidienne | 2 | 0,1373 | 0,5676 | 0,0000 |
+| Manhattan | 1 | 0,1221 | 0,5432 | 0,0000 |
+| **Minkowski** | **3** | **0,1347** | **0,5796** | **0,0000** |
+| Cosinus | 2 | 0,1169 | 0,5567 | 0,0000 |
+
+Lecture honnête : Minkowski/`p = 3` obtient le meilleur ROC-AUC mais pas le
+meilleur AP (Euclidienne), et les quatre configurations ont un F1 nul au seuil
+fixe `0,5` en raison du déséquilibre de classe (environ 9 % de départs). Aucun
+chiffre n'est présenté comme une amélioration du modèle retenu : la comparaison
+est descriptive et n'a pas changé la sélection par validation croisée
+(meilleur K-NN de la grille étendue : `manhattan`, `n_neighbors = 800`,
+`weights = uniform`, AP CV = 0,1568 — inchangé après l'ajout de l'option).
+
+Sources complémentaires : [`results/minkowski_comparison.csv`](../results/minkowski_comparison.csv),
+[`scripts/compare_minkowski.py`](../scripts/compare_minkowski.py),
+[`tests/test_minkowski.py`](../tests/test_minkowski.py).

@@ -1,5 +1,5 @@
 modèle,type,recherche,combinaisons,AP_cv,AP_std,ROC_AUC_cv,F1_cv,meilleurs_hyperparamètres
-K-NN,cours,GridSearchCV,36,0.15676906928719458,0.00868667708728748,0.6401334996285561,0.0,"{'metric': 'manhattan', 'n_neighbors': 800, 'weights': 'uniform'}"
+K-NN,cours,GridSearchCV,54,0.15676906928719458,0.00868667708728748,0.6401334996285561,0.0,"{'metric': 'manhattan', 'n_neighbors': 800, 'weights': 'uniform'}"
 Arbre de décision,cours,GridSearchCV,144,0.14555085211403593,0.008150528062540399,0.6313538312765561,0.21123828760820235,"{'ccp_alpha': 0.0005, 'criterion': 'gini', 'max_depth': 10, 'min_samples_leaf': 100}"
 Random Forest,cours,RandomizedSearchCV,15,0.1691204761889278,0.011297169426476522,0.6579802091349816,0.22546868203922837,"{'n_estimators': 200, 'min_samples_leaf': 40, 'max_features': 'sqrt', 'max_depth': 2, 'criterion': 'entropy'}"
 Naive Bayes (Gaussian),cours,GridSearchCV,11,0.14241661750465742,0.007612423252715366,0.6179210464469863,0.0,{'var_smoothing': np.float64(0.1)}

@@ -140,7 +140,7 @@ def get_searches(n_jobs: int = 1) -> dict:
         get_knn_pipeline(scale=True),
         {
             "clf__n_neighbors": [11, 31, 51, 101, 151, 201, 301, 500, 800],
-            "clf__metric": ["euclidean", "manhattan"],
+            "clf__metric": ["euclidean", "manhattan", "minkowski"],
             "clf__weights": ["uniform", "distance"],
         },
         **kw,

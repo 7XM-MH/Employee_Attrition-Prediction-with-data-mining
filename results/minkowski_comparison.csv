@@ -1,0 +1,5 @@
+metric,p,n_neighbors,AP_test,ROC_AUC_test,F1_test_seuil_0_5,seuil,random_state
+euclidean,2,31,0.137298,0.567606,0.0,0.5,42
+manhattan,1,31,0.122104,0.543183,0.0,0.5,42
+minkowski,3,31,0.134685,0.579625,0.0,0.5,42
+cosine,2,31,0.116854,0.556748,0.0,0.5,42
