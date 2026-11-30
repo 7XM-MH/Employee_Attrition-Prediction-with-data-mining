@@ -102,3 +102,54 @@ def test_explain_local_refuses_target_and_id():
     record["Attrition"] = "Yes"
     with pytest.raises(ValueError):
         explain_local({}, record)
+
+
+def test_new_ui_pages_exist():
+    """The association-rule and drift screens are part of the ten-screen console."""
+    pages = Path(__file__).resolve().parent.parent / "app" / "pages"
+    assert (pages / "7_Regles_Association.py").is_file()
+    assert (pages / "8_Surveillance_Drift.py").is_file()
+
+
+def test_association_rules_artifact_contract():
+    """The versioned rule report exposes the columns consumed by screen 7."""
+    import pandas as pd
+
+    path = Path(__file__).resolve().parent.parent / "results" / "association_rules.csv"
+    assert path.is_file()
+    rules = pd.read_csv(path)
+    required = {
+        "antecedent", "consequent", "support", "confidence", "lift",
+        "antecedent_support", "consequent_support", "transactions",
+    }
+    assert required.issubset(rules.columns)
+    assert not rules.empty
+
+
+def test_drift_report_artifact_contract():
+    """The versioned drift report exposes the columns consumed by screen 8."""
+    import pandas as pd
+
+    path = Path(__file__).resolve().parent.parent / "results" / "drift_report.csv"
+    assert path.is_file()
+    drift = pd.read_csv(path)
+    required = {
+        "variable", "psi", "psi_threshold", "ks_statistic", "ks_pvalue",
+        "alpha", "psi_alert", "ks_alert", "alert",
+        "n_reference", "n_current", "reference_mean", "current_mean",
+    }
+    assert required.issubset(drift.columns)
+    assert not drift.empty
+
+
+@pytest.mark.parametrize(
+    "page_name",
+    ["7_Regles_Association.py", "8_Surveillance_Drift.py"],
+)
+def test_new_ui_page_runs_without_exception(page_name):
+    """Each new Streamlit screen must execute with the versioned artifacts."""
+    streamlit_testing = pytest.importorskip("streamlit.testing.v1")
+    page = Path(__file__).resolve().parent.parent / "app" / "pages" / page_name
+    app = streamlit_testing.AppTest.from_file(str(page), default_timeout=30)
+    app.run(timeout=30)
+    assert not app.exception

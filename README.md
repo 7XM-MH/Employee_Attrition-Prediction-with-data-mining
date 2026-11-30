@@ -50,11 +50,11 @@ Références détaillées : [`DISCOVERY.md`](DISCOVERY.md) et [`docs/data_dictio
 | **3. Préparation des données** | [`src/preprocessing.py`](src/preprocessing.py), [`scripts/run_preprocessing.py`](scripts/run_preprocessing.py), [`docs/OUTLIERS.md`](docs/OUTLIERS.md), [`notebooks/02_preprocessing_encoding.ipynb`](notebooks/02_preprocessing_encoding.ipynb) |
 | **4. Modélisation** | [`scripts/train_pipeline.py`](scripts/train_pipeline.py) (pipeline du guide), [`scripts/train_models.py`](scripts/train_models.py) + [`src/models.py`](src/models.py) (analyse étendue), [`results/cv_summary.csv`](results/cv_summary.csv), figures `09` à `16` |
 | **5. Évaluation** | [`results/model_comparison.csv`](results/model_comparison.csv), `results/*.json`, [`tests/`](tests/), figures `17` à `23` |
-| **6. Déploiement et surveillance** | Modèles `joblib` dans `models/`, console Streamlit à 8 écrans dans [`app/`](app/Home.py) ([guide](docs/INTERFACE.md)) ; surveillance et concept drift discutés en limite (§9) |
+| **6. Déploiement et surveillance** | Modèles `joblib` dans `models/`, console Streamlit à 10 écrans dans [`app/`](app/Home.py) ([guide](docs/INTERFACE.md), [déploiement](docs/DEPLOIEMENT.md)) ; surveillance PSI / KS exposée dans l'écran 8 |
 
 Le cycle est itératif : les résultats d'évaluation (étape 5) conduisent à ajuster la préparation (étape 3) et la modélisation (étape 4).
 
-L'interface Streamlit est livrée par son propriétaire (lot 6) : `streamlit run app/Home.py`. Elle charge le bundle `models/best_model.joblib` via `src.models.load_bundle` (probabilité de la classe `Yes` et seuil de décision du bundle ; 0,5 pour l'artefact historique du guide), utilise les 12 variables de `src.preprocessing.FEATURE_COLS` (`No→0` / `Yes→1`, `EmployeeID` et `Attrition` exclus de `X`) et délègue l'explicabilité à `src.explainability`. Les pages de prédiction individuelle, de prédiction en lot et d'analyse SHAP se trouvent dans [`app/pages/`](app/pages/).
+L'interface Streamlit est livrée par son propriétaire (lot 6) : `streamlit run app/Home.py`. Elle charge le bundle `models/best_model.joblib` via `src.models.load_bundle` (probabilité de la classe `Yes` et seuil de décision du bundle ; 0,5 pour l'artefact historique du guide), utilise les 12 variables de `src.preprocessing.FEATURE_COLS` (`No→0` / `Yes→1`, `EmployeeID` et `Attrition` exclus de `X`) et délègue l'explicabilité à `src.explainability`. Les pages de prédiction individuelle, de prédiction en lot et d'analyse SHAP se trouvent dans [`app/pages/`](app/pages/). Les nouveaux écrans [`Règles d'association`](app/pages/7_Regles_Association.py) et [`Surveillance du drift`](app/pages/8_Surveillance_Drift.py) complètent la console ; les commandes de lancement et les preuves visuelles sont dans [`docs/DEPLOIEMENT.md`](docs/DEPLOIEMENT.md).
 
 ---
 
@@ -79,7 +79,7 @@ L'interface Streamlit est livrée par son propriétaire (lot 6) : `streamlit run
 | [`scripts/monitor_drift.py`](scripts/monitor_drift.py) | PSI + KS sur les probabilités `Yes` → `results/drift_report.csv` et figure 44 |
 | [`scripts/compare_minkowski.py`](scripts/compare_minkowski.py) | Comparaison Euclidienne / Manhattan / Minkowski / cosinus → `results/minkowski_comparison.csv` |
 | [`scripts/export_hyperparameters.py`](scripts/export_hyperparameters.py) | Export lisible des meilleurs hyperparamètres → `docs/best_hyperparameters.json` |
-| [`app/Home.py`](app/Home.py) | Console Streamlit : 8 écrans (qualité, exploration, prédictions, performance, facteurs, à propos) |
+| [`app/Home.py`](app/Home.py) | Console Streamlit : 10 écrans (qualité, exploration, prédictions, performance, facteurs, règles d'association, drift, à propos) |
 | [`docs/INTERFACE.md`](docs/INTERFACE.md) | Guide utilisateur de la console, lancement, schéma CSV et limites éthiques |
 | `scripts/generate_figures.py`, `scripts/generate_notebooks.py` | Génération des livrables graphiques / notebooks |
 
@@ -178,7 +178,7 @@ python scripts/monitor_drift.py       # surveillance PSI / KS
 python scripts/compare_minkowski.py   # comparaison des distances
 python scripts/export_hyperparameters.py  # JSON lisible des réglages
 pytest tests -q                       # suite de tests
-python -m streamlit run app/Home.py   # console web (8 écrans)
+python -m streamlit run app/Home.py   # console web (10 écrans)
 ```
 
 Le guide d'utilisation de la console est dans [`docs/INTERFACE.md`](docs/INTERFACE.md). Les `.joblib` et `results/*.json` sont des artefacts générés, **ignorés par Git** (voir `.gitignore`) : ils sont recréés par les scripts ci-dessus. Les `.csv` de résultats et les figures de `reports/figures/` sont versionnés.
@@ -209,7 +209,7 @@ Le guide d'utilisation de la console est dans [`docs/INTERFACE.md`](docs/INTERFA
 | Davies-Bouldin, indice de Dunn | ✅ [`docs/CLUSTERING_AVANCE.md`](docs/CLUSTERING_AVANCE.md), figure [`40`](reports/figures/40_indices_clustering.png) |
 | Règles d'association (support, confiance, lift) | ✅ [`src/association_rules.py`](src/association_rules.py), [`results/association_rules.csv`](results/association_rules.csv), [`docs/ASSOCIATION_DRIFT.md`](docs/ASSOCIATION_DRIFT.md) |
 | CRISP-DM en 6 étapes | ✅ §3 |
-| Déploiement `joblib`, application web | ✅ [`app/Home.py`](app/Home.py) — `python -m streamlit run app/Home.py` (console 8 écrans) |
+| Déploiement `joblib`, application web | ✅ [`app/Home.py`](app/Home.py) — `python -m streamlit run app/Home.py` (console 10 écrans) |
 | Interface graphique console adaptée aux données RH | ✅ [`docs/INTERFACE.md`](docs/INTERFACE.md) |
 | Surveillance / concept drift | ✅ PSI et test KS sur les probabilités `Yes` — [`src/drift.py`](src/drift.py), [`results/drift_report.csv`](results/drift_report.csv), [`docs/ASSOCIATION_DRIFT.md`](docs/ASSOCIATION_DRIFT.md) |
 | Rapport scientifique PDF | ✅ [`docs/Rapport_MiniProject.pdf`](docs/Rapport_MiniProject.pdf) (15 pages, lots 0 à 4) et [`docs/Rapport_Projet.pdf`](docs/Rapport_Projet.pdf) |
@@ -258,7 +258,7 @@ Livrables du lot 5 — [`docs/rapport/rapport.md`](docs/rapport/rapport.md), [`s
 ├── results/                   # CSV versionnés + JSON générés (ignorés)
 ├── reports/figures/           # 42 figures
 ├── docs/                      # guide, dictionnaire de données, INTERFACE.md, figures
-├── app/                       # console Streamlit (8 écrans, thème centralisé)
+├── app/                       # console Streamlit (10 écrans, thème centralisé)
 ├── .streamlit/config.toml     # configuration visuelle de la console
 └── tests/                     # suite pytest
 ```

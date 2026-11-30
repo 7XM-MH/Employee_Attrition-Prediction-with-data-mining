@@ -59,7 +59,7 @@ if df is not None:
 else:
     show_missing_artifact_warning("Jeu de données (Employee_Attrition_DataSet.csv)", "Placez le fichier dans data/raw/")
 
-section_header("Modules de la console", "Huit écrans couvrant la qualité, l'exploration, la prédiction et la restitution", icon="🗂️")
+section_header("Modules de la console", "Dix écrans couvrant la qualité, l'exploration, la prédiction, les associations, le drift et la restitution", icon="🗂️")
 
 NAV = [
     ("pages/0_Qualite_Donnees.py", "🧪", "0. Qualité & outliers", "Contrôles, plages et lecture du rapport des quatre méthodes de détection.", "Vérifier la qualité", PRIMARY_COLOR),
@@ -69,6 +69,8 @@ NAV = [
     ("pages/4_Facteurs_Demission.py", "🔍", "4. Facteurs de démission", "Importance des variables et explications SHAP avec la même charte graphique.", "Analyser les facteurs", COLOR_WARN),
     ("pages/5_Prediction_en_lot.py", "📦", "5. Prédiction en lot", "Trame CSV, téléversement, avertissements de schéma et export des scores.", "Lancer un lot", SECONDARY_COLOR),
     ("pages/6_A_Propos.py", "📖", "6. À propos", "Démarche CRISP-DM, dictionnaire, contrat modèle, éthique et limites.", "Consulter la documentation", PRIMARY_COLOR),
+    ("pages/7_Regles_Association.py", "🔗", "7. Règles d'association", "Support, confiance et lift des co-occurrences entre variables explicatives.", "Explorer les règles", COLOR_WARN),
+    ("pages/8_Surveillance_Drift.py", "📡", "8. Surveillance du drift", "PSI et test KS sur les probabilités de départ, avec badges d'alerte.", "Surveiller les scores", SECONDARY_COLOR),
 ]
 
 for start in range(0, len(NAV), 3):
@@ -102,7 +104,7 @@ st.markdown(
     | 2. Tests statistiques | Shapiro, χ², Kruskal-Wallis, Mann-Whitney, Spearman | Conclusions associatives |
     | 3. Préparation | Encodage et standardisation dans une pipeline | Ajustement sur l'apprentissage seulement |
     | 4. Modélisation | Six algorithmes, validation croisée stratifiée | Sélection sur la CV, jamais sur le test |
-    | 5. Déploiement | Console Streamlit à huit écrans | Métriques affichées, jamais recalculées |
+    | 5. Déploiement | Console Streamlit à dix écrans | Métriques affichées, jamais recalculées |
     """
 )
 
