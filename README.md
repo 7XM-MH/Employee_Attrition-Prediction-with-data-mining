@@ -75,6 +75,10 @@ L'interface Streamlit est livrée par son propriétaire (lot 6) : `streamlit run
 | [`scripts/run_outliers.py`](scripts/run_outliers.py) | Détection des outliers : IQR, Z-score, Isolation Forest, LOF → `results/outliers_report.csv` et figure 36 |
 | [`scripts/run_explainability.py`](scripts/run_explainability.py) | Explicabilité locale SHAP (top 3 par employé) → `results/explainability_top3.csv` et figure 42 |
 | [`scripts/generate_rapport.py`](scripts/generate_rapport.py) | Rapport PDF depuis [`docs/rapport/rapport.md`](docs/rapport/rapport.md) → `docs/Rapport_MiniProject.pdf` et `docs/Rapport_Projet.pdf` |
+| [`scripts/run_association_rules.py`](scripts/run_association_rules.py) | Règles d'association déterministes → `results/association_rules.csv` et figure 43 |
+| [`scripts/monitor_drift.py`](scripts/monitor_drift.py) | PSI + KS sur les probabilités `Yes` → `results/drift_report.csv` et figure 44 |
+| [`scripts/compare_minkowski.py`](scripts/compare_minkowski.py) | Comparaison Euclidienne / Manhattan / Minkowski / cosinus → `results/minkowski_comparison.csv` |
+| [`scripts/export_hyperparameters.py`](scripts/export_hyperparameters.py) | Export lisible des meilleurs hyperparamètres → `docs/best_hyperparameters.json` |
 | [`app/Home.py`](app/Home.py) | Console Streamlit : 8 écrans (qualité, exploration, prédictions, performance, facteurs, à propos) |
 | [`docs/INTERFACE.md`](docs/INTERFACE.md) | Guide utilisateur de la console, lancement, schéma CSV et limites éthiques |
 | `scripts/generate_figures.py`, `scripts/generate_notebooks.py` | Génération des livrables graphiques / notebooks |
@@ -168,6 +172,11 @@ python scripts/train_models.py        # analyse étendue (variantes évaluées, 
 python scripts/run_unsupervised.py    # clustering (4 modèles historiques)
 python scripts/run_unsupervised_advanced.py  # clustering avancé (lot 3)
 python scripts/run_outliers.py        # détection avancée des outliers
+python scripts/run_explainability.py  # explicabilité locale SHAP
+python scripts/run_association_rules.py  # règles d'association
+python scripts/monitor_drift.py       # surveillance PSI / KS
+python scripts/compare_minkowski.py   # comparaison des distances
+python scripts/export_hyperparameters.py  # JSON lisible des réglages
 pytest tests -q                       # suite de tests
 python -m streamlit run app/Home.py   # console web (8 écrans)
 ```
@@ -188,7 +197,7 @@ Le guide d'utilisation de la console est dans [`docs/INTERFACE.md`](docs/INTERFA
 | Outliers IQR + écrêtage | ✅ dataset + notebooks |
 | Outliers Z-score, Isolation Forest, LOF | ✅ [`docs/OUTLIERS.md`](docs/OUTLIERS.md), [`scripts/run_outliers.py`](scripts/run_outliers.py), figure [`36`](reports/figures/36_outliers_methodes.png) |
 | Similarités euclidienne / Manhattan | ✅ KNN, KMeans |
-| Similarité cosinus, Minkowski | ✅ cosinus testée (Minkowski hors périmètre) — [`docs/CLUSTERING_AVANCE.md`](docs/CLUSTERING_AVANCE.md) |
+| Similarité cosinus, Minkowski | ✅ cosinus et Minkowski (p = 3) comparées — [`docs/CLUSTERING_AVANCE.md`](docs/CLUSTERING_AVANCE.md), [`results/minkowski_comparison.csv`](results/minkowski_comparison.csv) |
 | Classification supervisée, CV 5 plis, métriques | ✅ |
 | K-NN, arbres, forêts, Naive Bayes, SVM | ✅ |
 | Ensembles (Extra Trees, AdaBoost, Bagging), K-NN cosinus | ✅ [`src/models.py`](src/models.py), 14 configurations définies / 9 variantes évaluées |
@@ -198,11 +207,11 @@ Le guide d'utilisation de la console est dans [`docs/INTERFACE.md`](docs/INTERFA
 | Choix de k pour KMeans (coude / silhouette) | ✅ k = 3 retenu — [`docs/CLUSTERING_AVANCE.md`](docs/CLUSTERING_AVANCE.md), figure [`37`](reports/figures/37_choix_k.png) |
 | Silhouette | ✅ |
 | Davies-Bouldin, indice de Dunn | ✅ [`docs/CLUSTERING_AVANCE.md`](docs/CLUSTERING_AVANCE.md), figure [`40`](reports/figures/40_indices_clustering.png) |
-| Règles d'association (support, confiance) | ❌ hors périmètre du projet |
+| Règles d'association (support, confiance, lift) | ✅ [`src/association_rules.py`](src/association_rules.py), [`results/association_rules.csv`](results/association_rules.csv), [`docs/ASSOCIATION_DRIFT.md`](docs/ASSOCIATION_DRIFT.md) |
 | CRISP-DM en 6 étapes | ✅ §3 |
 | Déploiement `joblib`, application web | ✅ [`app/Home.py`](app/Home.py) — `python -m streamlit run app/Home.py` (console 8 écrans) |
 | Interface graphique console adaptée aux données RH | ✅ [`docs/INTERFACE.md`](docs/INTERFACE.md) |
-| Surveillance / concept drift | ⚠️ documenté comme limite, non implémenté |
+| Surveillance / concept drift | ✅ PSI et test KS sur les probabilités `Yes` — [`src/drift.py`](src/drift.py), [`results/drift_report.csv`](results/drift_report.csv), [`docs/ASSOCIATION_DRIFT.md`](docs/ASSOCIATION_DRIFT.md) |
 | Rapport scientifique PDF | ✅ [`docs/Rapport_MiniProject.pdf`](docs/Rapport_MiniProject.pdf) (15 pages, lots 0 à 4) et [`docs/Rapport_Projet.pdf`](docs/Rapport_Projet.pdf) |
 
 Livrables du lot 3 — [`docs/CLUSTERING_AVANCE.md`](docs/CLUSTERING_AVANCE.md) et [`results/clustering_advanced.csv`](results/clustering_advanced.csv) :

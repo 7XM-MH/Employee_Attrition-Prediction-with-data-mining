@@ -17,11 +17,15 @@
 | Catégorie | Contenu | Règle Git |
 |---|---|---|
 | Jeu source | `data/raw/Employee_Attrition_DataSet.csv` | suivi |
-| Résultats CSV | `results/*.csv` (22 fichiers) et `results/optimization/*.csv` (6 fichiers) | suivis |
+| Résultats CSV | `results/*.csv` (25 fichiers) et `results/optimization/*.csv` (6 fichiers) | suivis |
 | Rapport outliers | `results/outliers_report.csv` (4 méthodes : Z-score, IQR, Isolation Forest, LOF) | suivi |
+| Règles d'association | `results/association_rules.csv` (support, confiance, lift) | suivi |
+| Surveillance de dérive | `results/drift_report.csv` (PSI + KS sur les probabilités `Yes`) | suivi |
+| Comparaison des distances | `results/minkowski_comparison.csv` (euclidienne, Manhattan, Minkowski, cosinus) | suivi |
+| Réglages versionnés | `docs/best_hyperparameters.json` (instantané lisible du pipeline du guide et de l'analyse étendue) | suivi |
 | Synthèses clés | `results/model_comparison.csv`, `results/cv_summary.csv`, `results/tableau_metriques_rapport.csv`, `results/metrics_bootstrap_ic.csv`, `results/classement_multicritere.csv`, `results/explainability_top3.csv` | suivies |
 | Statistiques | `results/stat_tests_vs_attrition.csv`, `results/stat_spearman_paires.csv`, `results/stat_normalite_shapiro.csv`, `results/stat_kruskal_wallis.csv`, `results/descriptive_stats.csv` | suivies |
-| Figures du rapport | `reports/figures/*.png` (42 figures, numéros 01 à 42, dont [`36_outliers_methodes.png`](../reports/figures/36_outliers_methodes.png)) | suivies |
+| Figures du rapport | `reports/figures/*.png` (44 figures, numéros 01 à 44, dont [`36_outliers_methodes.png`](../reports/figures/36_outliers_methodes.png), [`43_association_rules.png`](../reports/figures/43_association_rules.png) et [`44_drift_probabilities.png`](../reports/figures/44_drift_probabilities.png)) | suivies |
 | Figures du guide | `docs/figures/*.png` (3 figures) | suivies |
 | Rapport scientifique | `docs/rapport/rapport.md`, `scripts/generate_rapport.py`, `docs/Rapport_MiniProject.pdf`, `docs/Rapport_Projet.pdf` | suivis |
 | Notebooks | `notebooks/*.ipynb` (5 notebooks) | suivis |
@@ -56,6 +60,10 @@ python scripts/run_unsupervised.py
 python scripts/run_unsupervised_advanced.py
 python scripts/run_outliers.py
 python scripts/run_explainability.py
+python scripts/run_association_rules.py
+python scripts/monitor_drift.py
+python scripts/compare_minkowski.py
+python scripts/export_hyperparameters.py
 python scripts/generate_rapport.py
 python -m pytest tests -q
 ```
@@ -67,8 +75,12 @@ python -m pytest tests -q
 - `run_unsupervised_advanced.py` : choix de k, K-Medoids, DIANA, indices et figure 41.
 - `run_outliers.py` : IQR, Z-score, Isolation Forest, LOF et figure 36.
 - `run_explainability.py` : top-3 SHAP par employé, `results/explainability_top3.csv` et figure 42.
-- `generate_rapport.py` : `docs/Rapport_MiniProject.pdf` et son alias `docs/Rapport_Projet.pdf` depuis `docs/rapport/rapport.md`.
-- `pytest tests -q` : vérification des contrats ; **79 tests verts** attendus.
+- `run_association_rules.py` : règles 1 → 1 sur les 12 features, `results/association_rules.csv` et figure 43.
+- `monitor_drift.py` : PSI et KS sur les scores du bundle, `results/drift_report.csv` et figure 44 ; à lancer après `train_pipeline.py`.
+- `compare_minkowski.py` : rafraîchit la grille K-NN et compare quatre distances, `results/minkowski_comparison.csv`.
+- `export_hyperparameters.py` : `docs/best_hyperparameters.json`, instantané lisible des meilleurs réglages.
+- `generate_rapport.py` : `docs/Rapport_MiniProject.pdf` et son alias `docs/Rapport_Projet.pdf` depuis `docs/rapport/rapport.md` ; non exécuté dans la PR technique.
+- `pytest tests -q` : vérification des contrats ; **88 tests verts** attendus.
 
 Sous Windows avec l'environnement du projet :
 
@@ -80,6 +92,10 @@ Sous Windows avec l'environnement du projet :
 .\.venv\Scripts\python.exe scripts\run_unsupervised_advanced.py
 .\.venv\Scripts\python.exe scripts\run_outliers.py
 .\.venv\Scripts\python.exe scripts\run_explainability.py
+.\.venv\Scripts\python.exe scripts\run_association_rules.py
+.\.venv\Scripts\python.exe scripts\monitor_drift.py
+.\.venv\Scripts\python.exe scripts\compare_minkowski.py
+.\.venv\Scripts\python.exe scripts\export_hyperparameters.py
 .\.venv\Scripts\python.exe scripts\generate_rapport.py
 .\.venv\Scripts\python.exe -m pytest tests -q
 ```
@@ -105,7 +121,11 @@ Script complémentaire, non requis pour les vérifications du lot : `python scri
 | `results/explainability_top3.csv` | `scripts/run_explainability.py` | [`docs/GUIDE_IMPLEMENTATION_MODELE.md`](../docs/GUIDE_IMPLEMENTATION_MODELE.md), rapport PDF |
 | `results/outliers_report.csv` | `scripts/run_outliers.py` | [`docs/OUTLIERS.md`](../docs/OUTLIERS.md), rapport PDF |
 | `results/clustering_advanced.csv` | `scripts/run_unsupervised_advanced.py` | [`docs/CLUSTERING_AVANCE.md`](../docs/CLUSTERING_AVANCE.md), rapport PDF |
-| `reports/figures/*.png` | `scripts/generate_figures.py`, notebooks | README, rapport PDF |
+| `results/association_rules.csv` | `scripts/run_association_rules.py` | [`docs/ASSOCIATION_DRIFT.md`](../docs/ASSOCIATION_DRIFT.md), README §9 |
+| `results/drift_report.csv` | `scripts/monitor_drift.py` | [`docs/ASSOCIATION_DRIFT.md`](../docs/ASSOCIATION_DRIFT.md), README §9 |
+| `results/minkowski_comparison.csv` | `scripts/compare_minkowski.py` | [`docs/CLUSTERING_AVANCE.md`](../docs/CLUSTERING_AVANCE.md), README §9 |
+| `docs/best_hyperparameters.json` | `scripts/export_hyperparameters.py` | README §4, revue des réglages |
+| `reports/figures/*.png` | `scripts/generate_figures.py`, notebooks, scripts du lot technique | README, rapport PDF |
 | `docs/figures/*.png` | `scripts/generate_figures.py` | rapport PDF |
 
 Toute modification d'un producteur doit mettre à jour ce tableau et la documentation des métriques dans la même PR.

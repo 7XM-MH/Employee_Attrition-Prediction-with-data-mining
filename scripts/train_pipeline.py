@@ -221,7 +221,7 @@ def build_model_configs() -> dict:
             "params": {
                 "classifier__n_neighbors": [3, 5, 7, 9, 11],
                 "classifier__weights": ["uniform", "distance"],
-                "classifier__metric": ["euclidean", "manhattan"],
+                "classifier__metric": ["euclidean", "manhattan", "minkowski"],
             },
             "search": "grid",
         },
