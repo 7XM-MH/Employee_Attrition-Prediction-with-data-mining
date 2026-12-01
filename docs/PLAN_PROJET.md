@@ -123,28 +123,40 @@ Le numérotage des sections 4 et 7 était indicatif. Les prompts exécutés par 
 | 3 | `feature/lot3-clustering-avance` | #12 (mergée) | `src/unsupervised.py`, `scripts/run_unsupervised_advanced.py`, `docs/CLUSTERING_AVANCE.md` | Anwar77-b |
 | 4 | `feature/lot4-modeles-explicabilite` | #13 (mergée) | `src/models.py`, `src/explainability.py`, `scripts/train_pipeline.py`, `scripts/run_explainability.py`, `tests/test_models_extended.py`, `tests/test_explainability.py` | Anwar77-b |
 | 5 | `feature/lot5-rapport-scientifique` | #14 (mergée) | `docs/rapport/rapport.md`, `scripts/generate_rapport.py`, `docs/Rapport_MiniProject.pdf`, `docs/Rapport_Projet.pdf`, `README.md` | Anwar77-b |
-| 6 | `feature/lot6-interface-streamlit` | PR à ouvrir | `app/utils.py`, `app/pages/2_Prediction.py`, `app/pages/4_Facteurs_Demission.py`, `app/pages/5_Prediction_en_lot.py`, `tests/test_app_smoke.py`, `README.md` | Anwar77-b |
+| 6 | `feature/lot6-interface-streamlit` | #15 (mergée) | `app/utils.py`, `app/pages/2_Prediction.py`, `app/pages/4_Facteurs_Demission.py`, `app/pages/5_Prediction_en_lot.py`, `tests/test_app_smoke.py`, `README.md` | Anwar77-b |
+| Audit | `feature/audit-correctifs` | #16 (mergée) | bundle `{model, threshold}`, interface, documentation | Anwar77-b |
+| 7 | `feature/gui-console-attrition` | #17 (mergée) | console RH huit écrans, `app/theme.py`, `docs/INTERFACE.md` | Anwar77-b |
+| 8 | `feature/technical-ml-core` | #18 (mergée) | `src/association_rules.py`, `src/drift.py`, Minkowski, `docs/ASSOCIATION_DRIFT.md` | Anwar77-b |
+| 9 | `feature/ui-association-drift` | #19 (mergée) | écrans 9 et 10, `docs/DEPLOIEMENT.md`, captures, tests | Anwar77-b |
+
+Le registre exhaustif — branches, SHA de tête, SHA de merge et commits directs antérieurs — est tenu dans [`docs/TRACABILITE.md`](TRACABILITE.md). Le journal des versions est dans [`docs/CHANGELOG.md`](CHANGELOG.md).
 
 Le rapport `docs/Rapport_Projet.pdf` était présent sur `upstream/main` depuis le commit `9233737` ; la remarque de l'évaluateur (-0,70 pt) portait sur le commit `831b988`, antérieur à ce rapport. Le lot 5 le remplace par un rapport scientifique régénéré et versionné, disponible sous le nom attendu `docs/Rapport_MiniProject.pdf` et sous l'alias `docs/Rapport_Projet.pdf`. Le template `docs/Rapport_MiniProject_apercu.pdf` est conservé sans modification.
 
 ---
 
-## 8. Objectif de note et écart constaté
+## 8. Note obtenue et écart constaté
 
-Grille reçue (situation avant ce lot) :
+Évaluation reçue sur le commit `22427b8b` (avant les PR #18 et #19) :
 
-|Rubrique | Note | Commentaire |
-|---|---:|---|
-| Technical ML Core | 3,6 / 10 | à consolider par les lots 5 et 6 |
-| Application & UI | 1,6 / 4 | partie interface, hors périmètre de notre travail |
-| Git Traceability | 1,2 / 3 | objectif : 3 / 3 grâce à une branche et une PR par lot |
-| Documentation | 0,1 / 3 | objectif : 3 / 3 grâce à ce plan et au rapport |
-| **Note globale** | **6,5 / 20** | pénalité de **-0,70 pt** pour rapport PDF scientifique manquant |
+| Rubrique | Note | Maximum | Écart |
+|---|---:|---:|---:|
+| Technical ML Core | 8,172 | 10 | 1,828 |
+| Application & UI | 2,814 | 4 | 1,186 |
+| Git Traceability | 2,313 | 3 | 0,687 |
+| Documentation | 2,213 | 3 | 0,787 |
+| **Note globale** | **15,512** | **20** | **4,488** |
 
-Objectif : **16 / 20 au maximum sans l'interface**, **20 / 20 avec l'interface** livrée par l'autre membre. Le rapport scientifique régénéré par le lot 5 est livré sous `docs/Rapport_MiniProject.pdf` et `docs/Rapport_Projet.pdf` ; la levée effective de la pénalité reste à confirmer par le professeur.
+Les PR #18 (technical ML core) et #19 (écrans association et drift) répondent
+aux manques techniques et d'interface. La présente documentation de traçabilité
+et le rapport étendu traitent les rubriques Git Traceability et Documentation.
+Le relevé de note effectif reste à confirmer par le professeur sur le nouveau SHA.
 
 ---
 
-## 9. hors périmètre
+## 9. Hors périmètre
 
-Ne sont pas traités dans ce plan : l'interface Streamlit, la configuration Streamlit, `src/app.py`, la détection de dérive conceptuelle en production, ainsi que toute décision RH automatisée.
+Ne sont pas traités dans ce plan : le déploiement en production, la supervision
+d'un modèle en flux réel, l'authentification de la console et toute décision RH
+automatisée. La détection de dérive est livrée comme démonstrateur hors ligne sur
+des probabilités déjà calculées, pas comme service de production.
