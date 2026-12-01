@@ -81,6 +81,8 @@ L'interface Streamlit est livrée par son propriétaire (lot 6) : `streamlit run
 | [`scripts/export_hyperparameters.py`](scripts/export_hyperparameters.py) | Export lisible des meilleurs hyperparamètres → `docs/best_hyperparameters.json` |
 | [`app/Home.py`](app/Home.py) | Console Streamlit : 10 écrans (qualité, exploration, prédictions, performance, facteurs, règles d'association, drift, à propos) |
 | [`docs/INTERFACE.md`](docs/INTERFACE.md) | Guide utilisateur de la console, lancement, schéma CSV et limites éthiques |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Flux de données, rôles des dossiers, modules `src/` et contrats ML à préserver |
+| [`docs/GRILLE_EVALUATION.md`](docs/GRILLE_EVALUATION.md) | Correspondance critère d'évaluation → preuve → commande de reproduction |
 | `scripts/generate_figures.py`, `scripts/generate_notebooks.py` | Génération des livrables graphiques / notebooks |
 
 Analyse des outliers détaillée dans [`docs/OUTLIERS.md`](docs/OUTLIERS.md), avec la comparaison graphique [`reports/figures/36_outliers_methodes.png`](reports/figures/36_outliers_methodes.png).
@@ -212,7 +214,7 @@ Le guide d'utilisation de la console est dans [`docs/INTERFACE.md`](docs/INTERFA
 | Déploiement `joblib`, application web | ✅ [`app/Home.py`](app/Home.py) — `python -m streamlit run app/Home.py` (console 10 écrans) |
 | Interface graphique console adaptée aux données RH | ✅ [`docs/INTERFACE.md`](docs/INTERFACE.md) |
 | Surveillance / concept drift | ✅ PSI et test KS sur les probabilités `Yes` — [`src/drift.py`](src/drift.py), [`results/drift_report.csv`](results/drift_report.csv), [`docs/ASSOCIATION_DRIFT.md`](docs/ASSOCIATION_DRIFT.md) |
-| Rapport scientifique PDF | ✅ [`docs/Rapport_MiniProject.pdf`](docs/Rapport_MiniProject.pdf) (15 pages, lots 0 à 4) et [`docs/Rapport_Projet.pdf`](docs/Rapport_Projet.pdf) |
+| Rapport scientifique PDF | ✅ [`docs/Rapport_MiniProject.pdf`](docs/Rapport_MiniProject.pdf) (version 2.0, lots 0 à 9) et [`docs/Rapport_Projet.pdf`](docs/Rapport_Projet.pdf) |
 
 Livrables du lot 3 — [`docs/CLUSTERING_AVANCE.md`](docs/CLUSTERING_AVANCE.md) et [`results/clustering_advanced.csv`](results/clustering_advanced.csv) :
 
@@ -226,11 +228,11 @@ Livrables du lot 4 — [`src/models.py`](src/models.py), [`src/explainability.py
 
 - [`42_shap_local.png`](reports/figures/42_shap_local.png) — contribution SHAP moyenne des facteurs locaux sur 200 employés ;
 - les six clés du guide (`ZeroR`, `KNN`, `DecisionTree`, `RandomForest`, `NaiveBayes`, `SVM`) restent inchangées dans [`scripts/train_pipeline.py`](scripts/train_pipeline.py), dont les imports ont été réparés ;
-- `pytest tests -q` : **79 tests verts** (ajouts successifs pour les modèles étendus, l’explicabilité et l’interface).
+- `pytest tests -q` : **93 tests verts** (modèles étendus, explicabilité, outliers, clustering, association, dérive, Minkowski et interface).
 
 Livrables du lot 5 — [`docs/rapport/rapport.md`](docs/rapport/rapport.md), [`scripts/generate_rapport.py`](scripts/generate_rapport.py) :
 
-- [`docs/Rapport_MiniProject.pdf`](docs/Rapport_MiniProject.pdf) — rapport scientifique de 15 pages intégrant les résultats des lots 0 à 4, 16 figures et les intervalles de confiance ;
+- [`docs/Rapport_MiniProject.pdf`](docs/Rapport_MiniProject.pdf) — rapport scientifique version 2.0 intégrant les résultats des lots 0 à 9 (association, dérive, Minkowski, interface), les figures à jour et les intervalles de confiance ;
 - [`docs/Rapport_Projet.pdf`](docs/Rapport_Projet.pdf) — copie d'alias maintenue à jour pour les liens existants ;
 - le modèle de 47 pages [`Rapport_MiniProject_apercu.pdf`](docs/Rapport_MiniProject_apercu.pdf) est conservé tel quel.
 
